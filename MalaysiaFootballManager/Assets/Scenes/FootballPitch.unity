@@ -269,11 +269,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51aa000000000000000000000000000b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lookTarget: {x: 0, y: 0.4, z: 0}
-  radius: 52
-  height: 18
-  degreesPerSecond: 4.5
-  startAngle: 38
+  lookTarget: {x: 0, y: 0.6, z: 0}
+  distance: 48
+  minDistance: 18
+  maxDistance: 78
+  yaw: 38
+  pitch: 28
+  minPitch: 12
+  maxPitch: 68
+  orbitSensitivity: 0.18
+  keyOrbitSpeed: 55
+  zoomSensitivity: 4.5
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0

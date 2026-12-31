@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace MalaysiaFootballManager.Career
@@ -10,9 +11,9 @@ namespace MalaysiaFootballManager.Career
 
         public static bool HasSave => PlayerPrefs.HasKey(SaveKey);
 
-        public static CareerSave StartNewCareer(string coachName)
+        public static CareerSave StartNewCareer(string coachName, TeamData selectedTeam)
         {
-            Current = CareerCatalog.CreateNewVillageCareer(coachName);
+            Current = CareerCatalog.CreateNewVillageCareer(coachName, selectedTeam);
             Persist();
             return Current;
         }
@@ -30,15 +31,33 @@ namespace MalaysiaFootballManager.Career
             return Current;
         }
 
-        public static void Persist()
+        public static bool Persist()
         {
             if (Current == null)
             {
-                return;
+                return false;
             }
 
+            Current.lastSavedUtc = DateTime.UtcNow.ToString("o");
             PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(Current));
             PlayerPrefs.Save();
+            return true;
+        }
+
+        public static string LastSavedDisplay()
+        {
+            if (Current == null || string.IsNullOrEmpty(Current.lastSavedUtc))
+            {
+                return "Belum disimpan";
+            }
+
+            if (!DateTime.TryParse(Current.lastSavedUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var utc))
+            {
+                return Current.lastSavedUtc;
+            }
+
+            var local = utc.ToLocalTime();
+            return local.ToString("dd/MM/yyyy HH:mm");
         }
 
         public static void Clear()
