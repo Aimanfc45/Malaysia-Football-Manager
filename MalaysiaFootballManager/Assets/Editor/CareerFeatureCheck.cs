@@ -9,7 +9,29 @@ namespace MalaysiaFootballManager.EditorTools
     {
         public static void Run()
         {
+            var previousSave = CareerService.HasSave ? PlayerPrefs.GetString("MFM_CAREER_SAVE_V1", string.Empty) : null;
             CareerService.Clear();
+            try
+            {
+                RunChecks();
+            }
+            finally
+            {
+                if (!string.IsNullOrEmpty(previousSave))
+                {
+                    PlayerPrefs.SetString("MFM_CAREER_SAVE_V1", previousSave);
+                    PlayerPrefs.Save();
+                    CareerService.Load();
+                }
+                else
+                {
+                    CareerService.Clear();
+                }
+            }
+        }
+
+        static void RunChecks()
+        {
             if (CareerCatalog.VillageTeams.Count < 4)
             {
                 Fail("Expected at least 4 village teams.");
@@ -64,7 +86,6 @@ namespace MalaysiaFootballManager.EditorTools
                 Fail("Continue/load did not restore the saved career.");
             }
 
-            CareerService.Clear();
             Debug.Log("Career feature check passed.");
         }
 
