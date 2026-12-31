@@ -1,9 +1,22 @@
+using System.Collections.Generic;
+
 namespace MalaysiaFootballManager.Career
 {
     public static class CareerCatalog
     {
-        public static CareerSave CreateNewVillageCareer(string coachName)
+        public static IReadOnlyList<TeamData> VillageTeams { get; } = new[]
         {
+            CreateTeam("Kelab Kampung Seri Maju", "Kampung Seri Maju", "Selangor", 28, 850, 18, 4),
+            CreateTeam("Kilat Kampung Padang Jawa", "Kampung Padang Jawa", "Selangor", 26, 720, 16, 3),
+            CreateTeam("Perwira Kampung Baru", "Kampung Baru", "Perak", 30, 910, 20, 5),
+            CreateTeam("Sri Tanjung FC", "Kampung Tanjung", "Kedah", 25, 640, 15, 3),
+            CreateTeam("Harimau Kampung Melayu", "Kampung Melayu", "Johor", 29, 880, 19, 4),
+            CreateTeam("Bintang Desa Pantai", "Desa Pantai", "Kelantan", 24, 590, 14, 2)
+        };
+
+        public static CareerSave CreateNewVillageCareer(string coachName, TeamData selectedTeam)
+        {
+            var team = CloneTeam(selectedTeam ?? VillageTeams[0]);
             var save = new CareerSave
             {
                 season = 1,
@@ -13,17 +26,7 @@ namespace MalaysiaFootballManager.Career
                     coachName = string.IsNullOrWhiteSpace(coachName) ? "Jurulatih Baru" : coachName.Trim(),
                     reputation = 5
                 },
-                team = new TeamData
-                {
-                    teamName = "Kelab Kampung Seri Maju",
-                    kampungName = "Kampung Seri Maju",
-                    negeri = "Selangor",
-                    squadStrength = 28,
-                    financesRinggit = 850,
-                    fanSupport = 18,
-                    sponsorAppeal = 4,
-                    hasTitleSponsor = false
-                },
+                team = team,
                 league = CreateLeague(LeagueLevel.LigaKampung)
             };
             return save;
@@ -159,6 +162,38 @@ namespace MalaysiaFootballManager.Career
             save.team.squadStrength = UnityEngine.Mathf.Clamp(save.team.squadStrength + 8, 1, 100);
             save.team.fanSupport = UnityEngine.Mathf.Clamp(save.team.fanSupport + 10, 0, 100);
             save.team.sponsorAppeal = UnityEngine.Mathf.Clamp(save.team.sponsorAppeal + 8, 0, 100);
+        }
+
+        public static TeamData CloneTeam(TeamData source)
+        {
+            return new TeamData
+            {
+                teamName = source.teamName,
+                kampungName = source.kampungName,
+                negeri = source.negeri,
+                squadStrength = source.squadStrength,
+                financesRinggit = source.financesRinggit,
+                fanSupport = source.fanSupport,
+                sponsorAppeal = source.sponsorAppeal,
+                hasTitleSponsor = source.hasTitleSponsor,
+                sponsorName = source.sponsorName
+            };
+        }
+
+        static TeamData CreateTeam(string teamName, string kampung, string negeri, int strength, int finances, int fans, int sponsorAppeal)
+        {
+            return new TeamData
+            {
+                teamName = teamName,
+                kampungName = kampung,
+                negeri = negeri,
+                squadStrength = strength,
+                financesRinggit = finances,
+                fanSupport = fans,
+                sponsorAppeal = sponsorAppeal,
+                hasTitleSponsor = false,
+                sponsorName = string.Empty
+            };
         }
     }
 }

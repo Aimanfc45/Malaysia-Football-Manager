@@ -2,18 +2,18 @@
 
 Unity 6.3 LTS project for a realistic football manager career that starts in Malaysian village football (`liga kampung`) and can climb to Malaysian, Asian, and world leagues.
 
-## Phase 1 status
+## Current playable features
 
-This repository contains the Phase 1 foundation:
+- Unity **6000.3.31f1** (Unity 6.3 LTS) with URP HD mobile settings
+- Android landscape target
+- Main menu in Malay
+- **Kerjaya Baru**: enter a coach name, pick one of six village teams, start with low reputation and little money
+- **Sambung Kerjaya**: load the saved career
+- **Lihat Padang**: open the 3D pitch with a movable camera
+- Auto-save after creating a career, plus **Simpan Kerjaya**
+- **Status Kerjaya** panel showing the active career data
 
-- Unity **6000.3.31f1** (Unity 6.3 LTS)
-- Universal Render Pipeline (URP) with HD-oriented mobile settings
-- Android target, landscape orientation, ARM64, IL2CPP
-- Main menu titled **Malaysia Football Manager**
-- One simple 3D football pitch scene
-- Career data for coach reputation, team, and league level
-
-Full match simulation is not in this phase.
+Full match simulation is not in this build.
 
 ## Open the project
 
@@ -21,17 +21,15 @@ Full match simulation is not in this phase.
 2. Add the Android Build Support module, including OpenJDK and Android SDK/NDK tools.
 3. In Unity Hub, choose **Add > Add project from disk**.
 4. Select the `MalaysiaFootballManager` folder.
-5. Open the project and let Package Manager restore URP and related packages.
-6. Open `Assets/Scenes/MainMenu.unity` and press Play.
+5. Open `Assets/Scenes/MainMenu.unity` and press Play.
 
-On first launch, the editor menu **Malaysia Football Manager > Apply Phase 1 Android Settings** can reapply Android landscape, IL2CPP, and URP mobile quality.
+## Controls
 
-## Controls in Phase 1
-
-- **Kerjaya Baru** starts a village career and stores coach, team, and league data.
-- **Sambung Kerjaya** opens the pitch if a save exists.
-- **Lihat Padang** opens the 3D pitch preview.
-- **Keluar** quits Play Mode or the player.
+- **Kerjaya Baru**: nama jurulatih, pilih pasukan kampung, mulakan kerjaya
+- **Sambung Kerjaya**: muat simpanan dan buka padang
+- **Lihat Padang**: pratonton 3D; seret, WASD, cubit, atau butang kamera
+- **Simpan Kerjaya**: simpan manual
+- **Keluar**: keluar
 
 ## Career ladder
 
@@ -42,17 +40,3 @@ On first launch, the editor menu **Malaysia Football Manager > Apply Phase 1 And
 5. Liga Super Malaysia
 6. Liga Asia
 7. World League
-
-Village careers start with low reputation, a small budget, difficult sponsorship, rare broadcasts, and prize money that is meant to be negotiated in later phases.
-
-## Project layout
-
-```
-MalaysiaFootballManager/
-  Assets/Scenes/MainMenu.unity
-  Assets/Scenes/FootballPitch.unity
-  Assets/Scripts/Career/
-  Assets/Scripts/UI/
-  Assets/Scripts/Pitch/
-  Assets/Settings/          URP assets
-```
